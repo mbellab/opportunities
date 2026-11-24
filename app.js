@@ -10357,7 +10357,12 @@ function openEditLeaveRequest(id) {
   var empRow=document.getElementById('lr-form-employee-row');
   if(empSel){
     var empId=elEmpId(f['Employee']);
-    empSel.value=empId||'';
+    var active=empRecords.filter(function(e2){ return e2.fields['Active']!==false; });
+    empSel.innerHTML='<option value="">— Select Employee —</option>'+
+      active.map(function(e2){
+        var n=e2.fields['Employee Name']||e2.fields['Name']||'Unknown';
+        return '<option value="'+e2.id+'"'+(e2.id===empId?' selected':'')+'>'+n+'</option>';
+      }).join('');
     if(empRow) empRow.style.display='';
   }
   var typeEl=document.getElementById('lr-form-type');
