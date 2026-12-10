@@ -13189,8 +13189,8 @@ async function ecApprove(id) {
     if(idx!==-1) Object.assign(ecRecords[idx].fields,sf);
     toast('Approved','ok'); renderExpenseClaims();
     if(ecFormId===id){ var f2=ecRecords[idx].fields; ecUpdateSigs(f2); ecShowBtns(f2); }
-    // Auto-create petty cash Cash Out entry
-    try {
+    // Auto-create petty cash Cash Out entry (Cash only — skip Credit Card)
+    if(!isCreditCard) try {
       var firstName=(af['Employee Name']||'').split(' ')[0]||'Unknown';
       var pcFields={'Type':'Cash Out','Date':now.split('T')[0],'Amount':parseFloat(af['Total Amount'])||0,'Description':firstName+' - Expenses','Source_Claim_Id':id};
       var pcRes=await fetch(WORKER_URL+'/petty-cash',{method:'POST',headers:getHeaders(),body:JSON.stringify({fields:pcFields})});
